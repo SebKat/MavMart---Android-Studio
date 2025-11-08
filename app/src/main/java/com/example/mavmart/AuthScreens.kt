@@ -1,8 +1,8 @@
 package com.example.mavmart
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -13,9 +13,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -54,13 +54,12 @@ fun LoginScreen(
                         .padding(horizontal = 24.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(52.dp)
-                            .clip(CircleShape)
-                            .background(brandAccent),
-                        contentAlignment = Alignment.Center
-                    ) { Text("MM", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = brandPrimary) }
+                    // USE THE LOGO HERE
+                    LogoImage(
+                        message = "hi",
+                        from = "login-banner",
+                        modifier = Modifier.size(52.dp)
+                    )
                     Spacer(Modifier.width(14.dp))
                     Column {
                         Text("MavMart", fontSize = 26.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
@@ -69,7 +68,7 @@ fun LoginScreen(
                 }
             }
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(modifier = Modifier.weight(1f))
 
             ElevatedCard(
                 modifier = Modifier
@@ -122,6 +121,17 @@ fun LoginScreen(
     }
 }
 
+// logo composable
+@Composable
+fun LogoImage(message: String, from: String, modifier: Modifier = Modifier) {
+    val image = painterResource(R.drawable.logo_1)
+    Image(
+        painter = image,
+        contentDescription = null,
+        modifier = modifier
+    )
+}
+
 /* Keep last email typed so we can fetch the user object on success */
 private var RoleLoginForm_lastEmail: String? = null
 
@@ -139,6 +149,7 @@ private fun RoleLoginForm(
     var showPass by remember { mutableStateOf(false) }
 
     val brandPrimary = Color(0xFF0A2647)
+    val brandAccent  = Color(0xFFFFF3D9)
     val brandOrange  = Color(0xFFFF8C00)
     val background   = Color(0xFFF8F9FA)
 
@@ -235,13 +246,12 @@ private fun RoleLoginForm(
                         .padding(horizontal = 24.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(52.dp)
-                            .clip(CircleShape)
-                            .background(brandOrange),
-                        contentAlignment = Alignment.Center
-                    ) { Text("MM", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = brandPrimary) }
+                    // USE THE LOGO HERE
+                    LogoImage(
+                        message = "hi",
+                        from = "role-login",
+                        modifier = Modifier.size(52.dp)
+                    )
                     Spacer(Modifier.width(14.dp))
                     Column { Text("MavMart", fontSize = 26.sp, fontWeight = FontWeight.SemiBold, color = Color.White) }
                 }
@@ -344,7 +354,6 @@ fun UserLoginScreen(
     )
 }
 
-
 @Composable
 fun AdminLoginScreen(
     onBack: () -> Unit,
@@ -371,7 +380,10 @@ fun RegisterScreen(
     onBack: () -> Unit
 ) {
     val brandPrimary = Color(0xFF0A2647)
-    val outlineColor = Color(0xFFE5E7EB)
+    val brandAccent  = Color(0xFFFFF3D9)
+    val brandOrange  = Color(0xFFFF8C00)
+    val background   = Color(0xFFF8F9FA)
+
     val context = LocalContext.current
     val db = remember { AppDatabase.get(context) }
 
@@ -420,48 +432,113 @@ fun RegisterScreen(
         Column(
             modifier = Modifier
                 .padding(inner)
-                .padding(horizontal = 20.dp, vertical = 12.dp)
-                .fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+                .fillMaxSize()
+                .background(background)
         ) {
-            OutlinedTextField(
-                value = first, onValueChange = { first = it },
-                label = { Text("First Name") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                textStyle = LocalTextStyle.current.copy(color = Color.Black),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = brandPrimary, unfocusedBorderColor = outlineColor,
-                    focusedLabelColor = brandPrimary, cursorColor = brandPrimary
-                )
-            )
-            OutlinedTextField(
-                value = last, onValueChange = { last = it },
-                label = { Text("Last Name") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                textStyle = LocalTextStyle.current.copy(color = Color.Black),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = brandPrimary, unfocusedBorderColor = outlineColor,
-                    focusedLabelColor = brandPrimary, cursorColor = brandPrimary
-                )
-            )
-            OutlinedTextField(
-                value = email, onValueChange = { email = it },
-                label = { Text("Email") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                textStyle = LocalTextStyle.current.copy(color = Color.Black),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = brandPrimary, unfocusedBorderColor = outlineColor,
-                    focusedLabelColor = brandPrimary, cursorColor = brandPrimary
-                )
-            )
-            OutlinedTextField(
-                value = password, onValueChange = { password = it },
-                label = { Text("Password") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                textStyle = LocalTextStyle.current.copy(color = Color.Black),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = brandPrimary, unfocusedBorderColor = outlineColor,
-                    focusedLabelColor = brandPrimary, cursorColor = brandPrimary
-                )
-            )
+            // Banner (same vibe as login)
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(170.dp),
+                shape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp),
+                color = brandPrimary
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 24.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    // USE THE LOGO HERE
+                    LogoImage(
+                        message = "hi",
+                        from = "register-banner",
+                        modifier = Modifier.size(52.dp)
+                    )
+                    Spacer(Modifier.width(14.dp))
+                    Column { Text("MavMart", fontSize = 26.sp, fontWeight = FontWeight.SemiBold, color = Color.White) }
+                }
+            }
+
+            Spacer(Modifier.height(20.dp))
+
+            // Card (mirrors login)
+            ElevatedCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp),
+                shape = RoundedCornerShape(14.dp),
+                colors = CardDefaults.elevatedCardColors(containerColor = Color.White),
+                elevation = CardDefaults.elevatedCardElevation(defaultElevation = 3.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .padding(20.dp)
+                        .fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Text(
+                        text = "Create your account",
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontWeight = FontWeight.SemiBold,
+                            letterSpacing = 0.15.sp
+                        ),
+                        color = brandPrimary
+                    )
+
+                    OutlinedTextField(
+                        value = first, onValueChange = { first = it },
+                        label = { Text("First Name") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                        textStyle = LocalTextStyle.current.copy(color = Color.Black),
+                        shape = RoundedCornerShape(10.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = brandPrimary,
+                            focusedLabelColor = brandPrimary,
+                            unfocusedBorderColor = Color.LightGray
+                        )
+                    )
+
+                    OutlinedTextField(
+                        value = last, onValueChange = { last = it },
+                        label = { Text("Last Name") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                        textStyle = LocalTextStyle.current.copy(color = Color.Black),
+                        shape = RoundedCornerShape(10.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = brandPrimary,
+                            focusedLabelColor = brandPrimary,
+                            unfocusedBorderColor = Color.LightGray
+                        )
+                    )
+
+                    OutlinedTextField(
+                        value = email, onValueChange = { email = it },
+                        label = { Text("Email") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                        textStyle = LocalTextStyle.current.copy(color = Color.Black),
+                        shape = RoundedCornerShape(10.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = brandPrimary,
+                            focusedLabelColor = brandPrimary,
+                            unfocusedBorderColor = Color.LightGray
+                        )
+                    )
+
+                    OutlinedTextField(
+                        value = password, onValueChange = { password = it },
+                        label = { Text("Password") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        textStyle = LocalTextStyle.current.copy(color = Color.Black),
+                        shape = RoundedCornerShape(10.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = brandPrimary,
+                            focusedLabelColor = brandPrimary,
+                            unfocusedBorderColor = Color.LightGray
+                        )
+                    )
+                }
+            }
+
             Spacer(Modifier.weight(1f))
         }
     }
 }
-
