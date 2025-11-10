@@ -47,5 +47,7 @@ data class Listing(
     val condition: ItemCondition,
     val photos: List<String>,
     val status: ListingStatus = ListingStatus.ACTIVE,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val place: String,
+    val contact: String
 )
