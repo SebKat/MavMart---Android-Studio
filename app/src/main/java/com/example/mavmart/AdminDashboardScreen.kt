@@ -207,6 +207,7 @@ private fun UserDetailDialog(
         title = { Text("User Details") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("User ID: ${user.id}")
                 Text("Name: ${user.first} ${user.last}")
                 Text("Email: ${user.email}")
                 Text("Role: ${user.role}")
@@ -260,8 +261,3 @@ private fun ListingDetailDialog(
     )
 }
 
-private fun formatCents(cents: Int): String {
-    val dollars = cents / 100
-    val pennies = cents % 100
-    return "$$dollars.${pennies.toString().padStart(2, '0')}"
-}
