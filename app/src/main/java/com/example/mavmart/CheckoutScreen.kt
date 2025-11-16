@@ -78,7 +78,26 @@ fun CheckoutScreen(
                 isError = cardError != null,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 supportingText = { cardError?.let { Text(it, color = MaterialTheme.colorScheme.error) } },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = cs.surface,
+                    unfocusedContainerColor = cs.surface,
+                    disabledContainerColor = cs.surface,
+
+                    focusedTextColor = cs.onSurface,
+                    unfocusedTextColor = cs.onSurface,
+                    disabledTextColor = cs.onSurface.copy(alpha = 0.6f),
+
+                    cursorColor = cs.onSurface,
+                    focusedBorderColor = cs.primary,
+                    unfocusedBorderColor = cs.primary.copy(alpha = 0.7f),
+
+                    focusedLabelColor = cs.onSurface,
+                    unfocusedLabelColor = cs.onSurface.copy(alpha = 0.7f),
+
+                    focusedTrailingIconColor = cs.onSurface,
+                    unfocusedTrailingIconColor = cs.onSurface
+                )
             )
 
             OutlinedTextField(
@@ -88,7 +107,26 @@ fun CheckoutScreen(
                 isError = expiryError != null,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 supportingText = { expiryError?.let { Text(it, color = MaterialTheme.colorScheme.error) } },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = cs.surface,
+                    unfocusedContainerColor = cs.surface,
+                    disabledContainerColor = cs.surface,
+
+                    focusedTextColor = cs.onSurface,
+                    unfocusedTextColor = cs.onSurface,
+                    disabledTextColor = cs.onSurface.copy(alpha = 0.6f),
+
+                    cursorColor = cs.onSurface,
+                    focusedBorderColor = cs.primary,
+                    unfocusedBorderColor = cs.primary.copy(alpha = 0.7f),
+
+                    focusedLabelColor = cs.onSurface,
+                    unfocusedLabelColor = cs.onSurface.copy(alpha = 0.7f),
+
+                    focusedTrailingIconColor = cs.onSurface,
+                    unfocusedTrailingIconColor = cs.onSurface
+                )
             )
 
             OutlinedTextField(
@@ -104,7 +142,26 @@ fun CheckoutScreen(
                     }
                 },
                 supportingText = { cvcError?.let { Text(it, color = MaterialTheme.colorScheme.error) } },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = cs.surface,
+                    unfocusedContainerColor = cs.surface,
+                    disabledContainerColor = cs.surface,
+
+                    focusedTextColor = cs.onSurface,
+                    unfocusedTextColor = cs.onSurface,
+                    disabledTextColor = cs.onSurface.copy(alpha = 0.6f),
+
+                    cursorColor = cs.onSurface,
+                    focusedBorderColor = cs.primary,
+                    unfocusedBorderColor = cs.primary.copy(alpha = 0.7f),
+
+                    focusedLabelColor = cs.onSurface,
+                    unfocusedLabelColor = cs.onSurface.copy(alpha = 0.7f),
+
+                    focusedTrailingIconColor = cs.onSurface,
+                    unfocusedTrailingIconColor = cs.onSurface
+                )
             )
 
             Spacer(Modifier.height(24.dp))
@@ -115,21 +172,23 @@ fun CheckoutScreen(
                         focusManager.clearFocus()
 
                         // Build order from current cart snapshot
-                        val snapshot = CartRepository.snapshot(currentUserId) // List<Pair<Listing, Int>>
+                        val snapshot: List<Listing> = CartRepository.snapshot(currentUserId)
                         val orderId = System.currentTimeMillis()
-                        val lines = snapshot.map { (listing, qty) ->
+
+                        val lines = snapshot.map { listing ->
                             val seller = db.getUserById(listing.sellerId)
                             OrderLine(
                                 title = listing.title,
                                 priceCents = listing.priceCents,
-                                quantity = qty,
                                 sellerId = listing.sellerId,
                                 sellerName = seller?.let { "${it.first} ${it.last}" } ?: "Seller",
                                 place = listing.place,
                                 contact = listing.contact
                             )
                         }
-                        val total = snapshot.sumOf { (listing, qty) -> listing.priceCents * qty }
+
+                        val total = snapshot.sumOf { it.priceCents }
+
                         val order = OrderDetails(
                             orderId = orderId,
                             lines = lines,
@@ -139,12 +198,12 @@ fun CheckoutScreen(
                         OrderStore.save(currentUserId, order)
 
                         // Remove purchased listings from DB
-                        snapshot.forEach { (listing, _) -> db.deleteListing(listing.id) }
+                        snapshot.forEach { listing -> db.deleteListing(listing.id) }
 
                         // Clear cart
                         CartRepository.clear(currentUserId)
 
-                        // Navigate to confirmation with the orderId
+                        // Navigate to confirmation
                         onOrderPlaced(orderId)
                     }
                 },
